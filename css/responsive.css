@@ -1,0 +1,440 @@
+/* =========================================================
+   Адаптивные стили для контрольной работы №3.
+   Подход: Mobile First.
+   Базовые стили рассчитаны на мобильный экран.
+   Расширения добавляются через min-width медиазапросы.
+   ========================================================= */
+
+/* --- ЭТАП 5. Базовые правила --- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* --- ЭТАП 6. Адаптация контейнеров и секций --- */
+.container,
+.main,
+.section {
+  width: min(100% - 32px, 1200px);
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: clamp(24px, 5vw, 64px);
+}
+
+/* --- ЭТАП 7. Адаптация навигации --- */
+.site-nav__list {
+  display: flex;
+  flex-direction: column; /* На мобильном в колонку */
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.site-nav__link {
+  display: block;
+  padding: 12px 16px;
+}
+
+/* --- ЭТАП 8. Sticky-навигация (выключена на мобилке) --- */
+.site-header {
+  position: static;
+}
+
+/* --- ЭТАП 9. Адаптация hero-блока --- */
+.hero {
+  display: grid;
+  gap: 24px;
+  align-items: center;
+}
+
+.hero__content {
+  display: grid;
+  gap: 16px;
+}
+
+.hero__title {
+  font-size: clamp(28px, 7vw, 56px);
+  line-height: 1.1;
+}
+
+.hero__image {
+  width: 100%;
+  max-width: 520px;
+  margin-inline: auto;
+}
+
+/* --- ЭТАП 10. Адаптация сетки карточек --- */
+.products-grid {
+  display: grid;
+  grid-template-columns: 1fr; /* 1 колонка на мобильных */
+  gap: 16px;
+}
+
+.product-card {
+  min-width: 0;
+}
+
+.product-card__title,
+.product-card__description {
+  overflow-wrap: anywhere;
+}
+
+/* --- ЭТАП 11. Адаптация страницы каталога --- */
+.catalog-layout {
+  display: grid;
+  gap: var(--space-lg, 24px);
+}
+
+.catalog-filters {
+  order: -1; /* На мобильном фильтр идет первым */
+}
+
+@media (min-width: 1024px) {
+  .catalog-layout {
+    grid-template-columns: 280px minmax(0, 1fr); /* Фильтр слева, товары справа */
+    align-items: start;
+  }
+  .catalog-filters {
+    position: sticky;
+    top: 88px; /* Прилипает при прокрутке */
+    order: initial;
+  }
+}
+
+/* --- ЭТАП 12. Адаптация изображений карточек --- */
+.product-card__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* --- ЭТАП 15. Адаптация формы заявки --- */
+.order-form {
+  display: grid;
+  gap: 16px;
+}
+
+/* В вашем HTML классы называются __field, а в методичке __group. 
+   Чтобы работало и так и так, я добавил оба варианта. */
+.order-form__group,
+.order-form__field {
+  display: grid;
+  gap: 8px;
+}
+
+.order-form__input,
+.order-form__textarea,
+.order-form__select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  font: inherit;
+}
+
+.order-form__textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* --- ЭТАП 16. Адаптация таблицы --- */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.product-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+}
+
+.product-table th,
+.product-table td {
+  padding: 12px;
+  border: 1px solid #ddd;
+  text-align: left;
+}
+
+/* --- ЭТАП 17. Адаптация модального окна (dialog) --- */
+.success-dialog,
+.order-dialog {
+  width: min(100% - 32px, 560px);
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  border: none;
+  border-radius: 8px;
+  padding: 24px;
+}
+
+.success-dialog::backdrop,
+.order-dialog::backdrop {
+  background: rgb(0 0 0 / 0.5);
+}
+
+/* --- Адаптация страницы товара (product.html) --- */
+.product-detail {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+
+/* =========================================================
+   МЕДИАЗАПРОСЫ (Для планшетов и ПК)
+   ========================================================= */
+
+/* --- Планшеты (от 640px) --- */
+@media (min-width: 640px) {
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* 2 колонки */
+  }
+}
+
+/* --- Планшеты (от 768px) --- */
+@media (min-width: 768px) {
+  /* Навигация в строку */
+  .site-nav__list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  /* Sticky шапка включается на планшетах и ПК */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  /* Форма в 2 колонки */
+  .order-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Широкие поля (комментарий, чекбокс, кнопка) на всю ширину */
+  .order-form__group--wide,
+  .order-form__field:nth-child(4),
+  .order-form__field:nth-child(5) {
+    grid-column: 1 / -1;
+  }
+
+  /* Страница товара (фото слева, текст справа) */
+  .product-detail {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+/* --- Hero-блок (от 900px) --- */
+@media (min-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 520px);
+  }
+}
+
+/* --- ПК (от 1024px) --- */
+@media (min-width: 1024px) {
+  .products-grid {
+    /* На ПК у нас 3 колонки, но они больше не будут сжиматься */
+    grid-template-columns: repeat(3, minmax(0, 1fr)); 
+  }
+}
+
+/* --- Большие ПК (от 1280px) --- */
+@media (min-width: 1280px) {
+  .products-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)); 
+  }
+}
+
+/* Перебиваем старую ширину из style.css */
+.products-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  width: 100%;
+}
+
+.product-card {
+  width: 100%;
+  max-width: 100%;
+}
+
+@media (min-width: 768px) {
+  .products-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* --- Исправление глобальных пустот и растягивание на весь экран --- */
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f8f9fa; /* Легкий серый фон для всего сайта, если нужно */
+}
+
+/* Убираем лишние отступы у главного контейнера */
+main {
+  padding-top: 0;
+  margin-top: 0;
+}
+
+/* Делаем шапку и подвал на всю ширину экрана */
+.site-header, 
+.site-footer {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+}
+
+/* Если внутри шапки есть контейнер, центрируем его */
+.site-header__inner {
+  width: min(100% - 32px, 1200px);
+  margin-inline: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Убираем лишние отступы сверху у hero-блока, чтобы он прилипал к шапке */
+.hero {
+  margin-top: 0;
+  padding-top: 40px; /* Оставляем только аккуратный внутренний отступ */
+}
+
+/* Выравнивание карточек и кнопок */
+.product-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%; /* Карточка на всю высоту */
+}
+
+.product-card__button {
+  margin-top: auto; /* Прижимает кнопку к низу */
+  width: 100%; /* Кнопка на всю ширину карточки (по желанию) */
+}
+
+/* Чтобы текст не выглядел как "каша", добавим отступы */
+.product-card__title, 
+.product-card__description, 
+.product-card__price {
+  margin-bottom: 12px;
+}
+
+/* =========================================================
+   ИСПРАВЛЕНИЕ МОБИЛЬНОЙ ШАПКИ (Меню и Логотип)
+   ========================================================= */
+
+.site-header__inner {
+  display: flex;
+  flex-direction: column; /* На телефоне логотип сверху, меню снизу */
+  align-items: flex-start; /* Выравниваем по левому краю */
+  padding: 16px;
+  gap: 16px;
+}
+
+.site-nav {
+  width: 100%;
+}
+
+.site-nav__list {
+  display: flex;
+  flex-direction: column; /* Меню в колонку */
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.site-nav__item {
+  width: 100%;
+}
+
+.site-nav__link {
+  display: block; /* Ссылки на всю ширину */
+  text-align: center;
+  padding: 12px;
+  background-color: #f5f5f5; /* Легкий фон для кнопок меню */
+  border-radius: 8px;
+}
+
+.site-nav__link--active {
+  background-color: var(--color-primary, #4e7a46); /* Зеленый фон активной кнопки */
+  color: white;
+}
+
+/* Добавляем отступы для контента, чтобы он не прилипал к краям */
+main {
+  padding: 0 16px !important;
+}
+
+.hero {
+  padding: 24px 16px; /* Уменьшаем внутренние отступы hero-блока */
+  margin-top: 16px;
+}
+
+
+/* =========================================================
+   МЕДИАЗАПРОС: Включаем красивую шапку на планшетах и ПК
+   ========================================================= */
+@media (min-width: 768px) {
+  .site-header__inner {
+    flex-direction: row; /* Логотип и меню в одну строку */
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 32px;
+  }
+
+  .site-nav {
+    width: auto;
+  }
+
+  .site-nav__list {
+    flex-direction: row; /* Меню в строку */
+    gap: 16px;
+    width: auto;
+  }
+
+  .site-nav__item {
+    width: auto;
+  }
+
+  .site-nav__link {
+    background-color: transparent; /* Убираем серый фон на ПК */
+    padding: 8px 16px;
+  }
+
+  .site-nav__link--active {
+    background-color: var(--color-primary, #4e7a46);
+  }
+
+  main {
+    padding: 0 !important;
+  }
+  
+  .hero {
+    padding: 32px;
+  }
+}
