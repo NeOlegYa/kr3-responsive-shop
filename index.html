@@ -10,12 +10,14 @@
   <script src="js/main.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+  
   <header class="site-header">
     <div class="site-header__inner">
       <a class="site-header__logo" href="index.html">TeaHouse</a>
       <nav class="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
-          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="index.html">Главная</a></li>
+          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="index.html" aria-current="page">Главная</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="order.html">Заявка</a></li>
           <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
@@ -24,7 +26,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <section class="hero">
       <h1 class="hero__title">Добро пожаловать в Чайную Лавку</h1>
       <p class="hero__text">
@@ -50,7 +52,7 @@
         <!-- Товар 1 -->
         <article class="product-card">
           <span class="product-card__badge--hit">Хит</span>
-          <img src="images/tea-black.jpg" alt="Черный чай Эрл Грей" class="product-card__image">
+          <img src="images/tea-black.jpg" alt="Черный чай Эрл Грей" class="product-card__image" loading="lazy">
           <h3 class="product-card__title">Черный чай «Эрл Грей»</h3>
           <p class="product-card__description">Классический черный чай с нотками бергамота.</p>
           <p class="product-card__price">Цена: 650 руб.</p>
@@ -60,7 +62,7 @@
         <!-- Товар 2 -->
         <article class="product-card">
           <span class="product-card__badge--new">Новинка</span>
-          <img src="images/tea-green.jpg" alt="Зеленый чай Сенча" class="product-card__image">
+          <img src="images/tea-green.jpg" alt="Зеленый чай Сенча" class="product-card__image" loading="lazy">
           <h3 class="product-card__title">Зеленый чай «Сенча»</h3>
           <p class="product-card__description">Японский зеленый чай с травянистым вкусом.</p>
           <p class="product-card__price">Цена: 800 руб.</p>
@@ -70,7 +72,7 @@
         <!-- Товар 3 -->
         <article class="product-card">
           <span class="product-card__badge--discount">Скидка 15%</span>
-          <img src="images/tea-herbal.jpg" alt="Травяной сбор Уют" class="product-card__image">
+          <img src="images/tea-herbal.jpg" alt="Травяной сбор Уют" class="product-card__image" loading="lazy">
           <h3 class="product-card__title">Травяной сбор «Уют»</h3>
           <p class="product-card__description">Ромашка, мята и липа для спокойного вечера.</p>
           <p class="product-card__price">Цена: 450 руб.</p>
@@ -92,7 +94,7 @@
     <p class="site-footer__text">Дисциплина: фронтенд и бэкенд разработка</p>
   </footer>
 
-  <!--  окно ЗАКАЗА -->
+  <!-- Окно ЗАКАЗА -->
   <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
     <h2 class="order-dialog__title" id="order-dialog-title">Оформление заявки</h2>
     <form class="order-form" id="order-form" action="#" method="post" novalidate>
