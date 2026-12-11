@@ -34,3 +34,5 @@
 ФИО: Иванов Егор Дмитриевич  
 Группа: ЭФБО-12-25  
 E-mail: egormirea@mail.ru
+
+https://neolegya.github.io/kr3-responsive-shop/
